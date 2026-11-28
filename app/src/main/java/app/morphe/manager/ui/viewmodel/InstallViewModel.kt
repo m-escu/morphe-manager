@@ -263,29 +263,6 @@ class InstallViewModel(
 
                 val targetPackageName = packageInfo.packageName
 
-                if (existingInfo != null) {
-                    // Check version - can't downgrade
-                    if (pm.getVersionCode(packageInfo) < pm.getVersionCode(existingInfo)) {
-                        Log.i(TAG, "Version downgrade detected - showing conflict")
-                        installState = InstallState.Conflict(targetPackageName)
-                        return@launchInstall
-                    }
-                    // Check signature mismatch before launching the installer - avoids
-                    // INSTALL_FAILED_UPDATE_INCOMPATIBLE from the system PackageInstaller
-                    if (!allowSignatureMismatch) {
-                        val mismatch = withContext(Dispatchers.IO) {
-                            pm.hasSignatureMismatch(targetPackageName, outputFile)
-                        }
-                        if (mismatch) {
-                            if (!tryAutoUninstallSignatureConflict(targetPackageName)) {
-                                Log.i(TAG, "Signature mismatch detected for $targetPackageName - showing conflict")
-                                installState = signatureConflictState(targetPackageName)
-                                return@launchInstall
-                            }
-                        }
-                    }
-                }
-
                 // Plan resolution probes installer availability on disk; keep off main
                 val resolved = withContext(Dispatchers.IO) {
                     selectedInstallerToken = oneTimeInstallerToken
