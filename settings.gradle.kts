@@ -60,7 +60,7 @@ mapOf(
     "morphe-patcher" to "app.morphe:morphe-patcher",
 //    "ARSCLib" to "com.github.MorpheApp:ARSCLib"
 ).forEach { (libraryPath, libraryName) ->
-    val libDir = file("../$libraryPath")
+    val libDir = file("../$libraryPath").takeIf { it.exists() } ?: file("$libraryPath")
     if (libDir.exists()) {
         includeBuild(libDir) {
             dependencySubstitution {

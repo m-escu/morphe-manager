@@ -15,7 +15,7 @@ jobs:
         with:
           repository: MorpheApp/morphe-patcher
           ref: v2.6.0
-          path: ../morphe-patcher
+          path: morphe-patcher
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
