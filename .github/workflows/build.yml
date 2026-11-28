@@ -10,6 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Checkout morphe-patcher (composite build, pinned)
+        uses: actions/checkout@v4
+        with:
+          repository: MorpheApp/morphe-patcher
+          ref: v2.6.0
+          path: ../morphe-patcher
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
