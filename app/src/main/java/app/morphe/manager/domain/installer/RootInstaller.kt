@@ -481,7 +481,7 @@ class RootInstaller(
                 val paths = listOfNotNull(apkFile.absolutePath, metadata?.absolutePath)
                 return execute(
                     withSystemReadableCopies(INSTALL_TEMP_DIR, paths) { copies ->
-                        sessionInstallCommand("-t -r --user $appUserId$source", listOf("base.apk", DEX_METADATA_NAME).zip(copies))
+                        sessionInstallCommand("-t -r -d --user $appUserId$source", listOf("base.apk", DEX_METADATA_NAME).zip(copies))
                     }
                 )
             } finally {
