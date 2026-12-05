@@ -14,7 +14,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: MorpheApp/morphe-patcher
-          ref: v2.8.2
+          ref: main
           path: morphe-patcher
       - uses: actions/setup-java@v4
         with:
