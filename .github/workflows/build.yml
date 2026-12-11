@@ -10,11 +10,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Checkout morphe-patcher (composite build, pinned)
+      - name: Read patcher version
+        id: patcher
+        run: echo "version=$(sed -n 's/^morphe-patcher = \"\(.*\)\"/\1/p' gradle/libs.versions.toml)" >> "$GITHUB_OUTPUT"
+      - name: Checkout morphe-patcher (composite build, matching dependency)
         uses: actions/checkout@v4
         with:
           repository: MorpheApp/morphe-patcher
-          ref: main
+          ref: v${{ steps.patcher.outputs.version }}
           path: morphe-patcher
       - uses: actions/setup-java@v4
         with:
